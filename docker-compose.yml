@@ -1,0 +1,17 @@
+# Starter stack: the API and an empty Grafana.
+# In Challenge 3 you add Prometheus, node_exporter, Loki and a log collector.
+services:
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quote Board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Quote Board</h1>
+      <p>Version 1: deployed by hand.</p>
+      <button id="new">New quote</button>
+      <blockquote id="quote">Press the button.</blockquote>
+    </main>
+    <script>
+      // Change API_URL once your API runs somewhere reachable.
+      const API_URL = 'http://localhost:4000'
+      document.getElementById('new').addEventListener('click', async () => {
+        const target = document.getElementById('quote')
+        try {
+          const res = await fetch(`${API_URL}/api/quotes/random`)
+          target.textContent = (await res.json()).text
+        } catch (err) {
+          target.textContent = 'API not reachable'
+        }
+      })
+    </script>
+  </body>
+</html>

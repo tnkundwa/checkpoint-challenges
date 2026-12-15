@@ -1,0 +1,6 @@
+# TODO (Challenge 3.3): configure Prometheus.
+# Add a scrape job for the API (target api:4000) and one for node_exporter.
+global:
+  scrape_interval: 5s
+
+scrape_configs: []
