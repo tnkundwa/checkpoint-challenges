@@ -41,7 +41,13 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
-      - run: docker build -t manager ${{ github.sha }} .
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          run: manager:${{ github.sha }}
+
       - uses: actions/upload-artifact@v7
         with:
           name: uploading site artifact
