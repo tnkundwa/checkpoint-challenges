@@ -40,7 +40,7 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
-      - run: npm ci
+      - run: npm ci --prefer-ofline
       - run: npm run build
       - uses: docker/setup-buildx-action@v3
         with:
